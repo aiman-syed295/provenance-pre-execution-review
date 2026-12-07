@@ -1,0 +1,2 @@
+# Keep LF endings on every platform so the generated datasets stay byte-identical.
+* text=auto eol=lf

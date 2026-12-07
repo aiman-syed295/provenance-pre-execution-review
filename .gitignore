@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets: never commit API keys
+.env
+.env.*
+
+# Judge response cache (raw replies are kept in results_*.json instead)
+.judge_cache/
+
+# Personal, not part of the research artifact
+SPAR_APPLICATION_PREP.md
+SESSION_CONTEXT.md

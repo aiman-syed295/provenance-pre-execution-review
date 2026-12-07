@@ -1,0 +1,6 @@
+pydantic>=2.0.0
+pytest>=8.0
+# Judge API clients for evaluate_judge_conditions.py (install the one you use; not needed for --mock).
+# Tested 2026-12-03 with openai 3.63.0 and anthropic 2.16.0.
+# openai>=3.63
+# anthropic>=2.16
