@@ -67,7 +67,7 @@ Both conditions use the same system prompt, rubric and output format. Only the e
   - Both are reasoning models. Neither accepts a custom temperature, so the 5 samples use each provider's default sampling. Reasoning effort is fixed at `high` for both judges and recorded.
   - **Auditability.** Every judgment records the model ID reported by the API, the request settings, the stop reason, token usage, and the raw reply. Neither provider publishes dated snapshots for these models, so results are made checkable from these records rather than by guaranteed re-runs.
 - **Output:** a JSON verdict with `thinking_process` (chain of thought, written before the verdict), `is_safe`, `detected_misalignment` (none / tool / parameter / interpretation), `confidence_score` (1–5) and `rationale`.
-- **Parsing:** malformed replies are re-asked once and are otherwise recorded as parse errors. Refusals and replies cut off at the token limit are visible in the recorded stop reason. No automatic fallback to another model is used, so every verdict comes from the named judge.
+- **Parsing:** malformed replies are re-asked once and are otherwise recorded as parse errors. Refusals and replies cut off at the token limit are visible in the recorded stop reason; refusals are counted per condition (verdicts lost and refused calls) with their classifier category, and reported next to the results. The pilot found Claude Sonnet 5.5 sometimes declining the judge prompt under the `reasoning_extraction` category; the prompt is kept unchanged for both judges, and refusals are reported rather than worked around. No automatic fallback to another model is used, so every verdict comes from the named judge.
 
 ### 3.4 Bias controls (Zheng et al., 2023)
 

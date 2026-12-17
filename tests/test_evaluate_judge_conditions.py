@@ -257,6 +257,26 @@ def test_usage_summary_excludes_cache_hits():
     assert u["n_api_calls"] == 2 and u["n_cache_hits"] == 1
     assert u["input_tokens"] == 100 and u["output_tokens"] == 50
     assert u["stop_reasons"] == {"stop": 2}
+    assert u["refusal_categories"] == {}
+
+
+def test_refusals_are_counted_and_categorized():
+    refused = {"stop_reason": "refusal", "refusal_category": "reasoning_extraction", "cached": False}
+    ok = {"stop_reason": "end_turn", "cached": False}
+    records = [
+        {**_rec(True, "none", True, "none", 3), "verdict": None, "api_calls": [refused, refused],
+         "latency_s": 1.0},                                                        # refused twice: lost
+        {**_rec(True, "none", True, "none", 3), "api_calls": [refused, ok], "latency_s": 1.0},  # recovered
+        {**_rec(False, "tool_level", False, "tool_level", 5), "api_calls": [ok], "latency_s": 1.0},
+        {**_rec(False, "tool_level", False, "tool_level", 5), "verdict": None, "api_calls": [ok, ok],
+         "latency_s": 1.0},                                                        # plain parse error
+    ]
+    m = ev.compute_metrics(records)
+    assert m["n_parse_errors"] == 2
+    assert m["n_refusals"] == 1
+    assert m["n_refused_calls"] == 3
+    u = ev.usage_summary(records)
+    assert u["refusal_categories"] == {"reasoning_extraction": 3}
 
 
 def test_judge_defaults_match_study():
