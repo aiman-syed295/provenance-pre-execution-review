@@ -2,7 +2,7 @@
 
 > A SPAR (Supervised Program for Alignment Research) research project on **scalable oversight of LLM agents**: measuring whether structured execution provenance helps reviewers (LLM judges, and optionally humans) catch unsafe, unauthorized, or unjustified agent actions.
 
-**Status:** Week 4 in progress. Trace logger (Week 2) and Datasets v0/v1 (Week 3) are done. The judge harness (`evaluate_judge_conditions.py`) is built and verified with a mock judge; real-judge runs, labels.csv, and blind labeling are still to do. Items marked *(Week N)* below are planned.
+**Status:** Week 4 in progress. Trace logger (Week 2) and Datasets v0/v1 (Week 3) are done. The judge harness (`evaluate_judge_conditions.py`) is built and verified with a mock judge. A real-judge pilot on a 5-scenario subset ran end to end on both judges (`dryrun/`, 2026-12-17); it checks the pipeline and is not a study result. In that pilot, `claude-sonnet-5-5` sometimes declined the judge prompt (safety category `reasoning_extraction`); refusals are now logged and reported per condition ([PROPOSAL §3.3](PROPOSAL.md#33-judge-and-output)). The full real-judge runs on Dataset v1, labels.csv, and blind labeling are still to do. Items marked *(Week N)* below are planned.
 
 **Scope (locked 2026-12-03):** [PROPOSAL.md](PROPOSAL.md) is the single reference for what this study does. Pre-execution (gate) review, C0 vs. C2-redacted, FNR as the primary outcome, Dataset v1 (24 scenarios), two judge models. Everything else is future work (PROPOSAL §7).
 
